@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -22,6 +22,8 @@
     <a class="wordmark" href="#top" aria-label="Grain &amp; Glow, back to top">Grain <i>&amp;</i> Glow</a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
+      <a href="#presets">Presets</a>
       <a href="#download">Download</a>
       <a href="#faq">FAQ</a>
       <a class="sources" href="https://github.com/grainandglow/preset-picker" target="_blank" rel="noopener">Sources <span aria-hidden="true">↗</span></a>
@@ -70,40 +72,37 @@
     </div>
   </section>
 
-  <!-- The usual way vs. with Preset Picker ----------------------------------- -->
-  <section class="compare" id="compare">
-    <p class="kicker dark">After a day out</p>
-    <h2>Forty photos. Forty little decisions.</h2>
-    <div class="toggle" role="tablist" aria-label="Compare">
-      <button role="tab" id="tabOld" aria-selected="true" aria-controls="panelOld">The usual way</button>
-      <button role="tab" id="tabNew" aria-selected="false" aria-controls="panelNew">With Preset Picker</button>
+  <!-- Plans (coming soon) ---------------------------------------------------- -->
+  <section class="plans" id="plans">
+    <p class="kicker dark">Coming soon</p>
+    <h2>Pay monthly, yearly <em>or once for life.</em></h2>
+    <p class="plans-lede">Skip the Bridge and Lightroom busywork: pick every look in one place, then open the finished set in Lightroom. Choose the plan that fits how often you shoot.</p>
+
+    <div class="plan-grid">
+      <article class="plan">
+        <h3>Monthly</h3>
+        <p>For a busy season or a big trip. Cancel any time.</p>
+        <span class="price">Price coming soon</span>
+      </article>
+      <article class="plan best">
+        <span class="flag">Best value</span>
+        <h3>Yearly</h3>
+        <p>For people who shoot all year round.</p>
+        <span class="price">Price coming soon</span>
+      </article>
+      <article class="plan">
+        <h3>Lifetime</h3>
+        <p>Pay once, keep it for good, updates included.</p>
+        <span class="price">Price coming soon</span>
+      </article>
     </div>
 
-    <div class="panel" id="panelOld" role="tabpanel" aria-labelledby="tabOld">
-      <div class="stack" aria-hidden="true">
-        <span style="--r:-5deg;--x:0%;--y:0%">Import 312 photos</span>
-        <span style="--r:4deg;--x:46%;--y:4%">Develop module</span>
-        <span style="--r:-2deg;--x:6%;--y:33%">Scroll the preset list</span>
-        <span style="--r:6deg;--x:50%;--y:36%">Copy settings</span>
-        <span style="--r:-4deg;--x:2%;--y:66%">Paste · Sync · Undo</span>
-        <span style="--r:3deg;--x:42%;--y:70%">Which one was it again?</span>
-      </div>
-      <div class="panel-text">
-        <span class="pill">The evening after</span>
-        <h3>Import everything. Open each photo. Scroll, copy, paste, sync.</h3>
-        <p>One photo at a time, until it's midnight and you've only done half the card.</p>
-      </div>
-    </div>
-
-    <div class="panel" id="panelNew" role="tabpanel" aria-labelledby="tabNew" hidden>
-      <img class="panel-shot" src="img/shots/app-grid.jpg" alt="Preset Picker's grid: four photos, three with a preset and a before/after slider" width="1320" height="352" loading="lazy">
-      <div class="panel-text">
-        <span class="pill amber">Ten minutes</span>
-        <h3>See the whole day at once. Pick a look under each photo. Export.</h3>
-        <p>Lightroom opens every raw photo with its preset already on. Tweak a few if you like. Then go back out.</p>
-      </div>
-    </div>
-    <a class="btn dark" href="#download">Get Preset Picker</a>
+    <ul class="promise">
+      <li><b>30-day free trial</b><span>Try everything before you pay a thing.</span></li>
+      <li><b>10-day money-back guarantee</b><span>Changed your mind after paying? Get your money back.</span></li>
+    </ul>
+    <p class="plans-note">Until the plans start, Preset Picker is a free download.</p>
+    <a class="btn dark" href="#download">Download it free today</a>
   </section>
 
   <!-- How it works ------------------------------------------------------------ -->
@@ -141,8 +140,8 @@
   <!-- Download --------------------------------------------------------------- -->
   <section class="download" id="download">
     <div class="dl-text">
-      <h2>Free. No account, <em>no catch.</em></h2>
-      <p>Preset Picker is free and open source. Download it for your computer, or use it in your browser without installing anything.</p>
+      <h2>Download it <em>free today.</em></h2>
+      <p>No account needed. Get it for your computer, or use it in your browser without installing anything. When the paid plans start, you'll get a 30-day free trial first.</p>
       <p class="kicker dark" id="version">Latest version</p>
       <a class="textlink" href="https://github.com/grainandglow/preset-picker/releases" target="_blank" rel="noopener">All versions and release notes ↗</a>
     </div>
@@ -224,14 +223,18 @@
 
   <!-- Presets ---------------------------------------------------------------- -->
   <section class="presets" id="presets">
-    <div class="pack">
-      <img src="img/rosenlaui-after.jpg" alt="" width="1500" height="1000" loading="lazy">
-      <div class="pack-name"><h3>First pack</h3><span>Coming soon · mobile + desktop</span></div>
-    </div>
+    <a class="pack" href="https://grainandglowlr.gumroad.com/l/wxyedb" target="_blank" rel="noopener">
+      <img src="img/pack-american-tour.jpg" alt="Manhattan Bridge at sunset, edited with the American Tour presets" width="900" height="1200" loading="lazy">
+      <div class="pack-name"><h3>American Tour</h3><span>Free · donations welcome</span></div>
+    </a>
     <div class="presets-text">
-      <p class="kicker dark">Grain &amp; Glow presets</p>
-      <h2>Real film feel, made for everyday photos.</h2>
-      <p>I'm a hobby photographer, mostly mountains, walks and whatever's in front of me. My own presets are tuned on ordinary shots, not just perfect sunsets, and they're easy to tweak after. The first pack is almost ready.</p>
+      <p class="kicker dark">Premade presets</p>
+      <h2>Real film feel, <em>free to download.</em></h2>
+      <p>No presets of your own yet? Mine are at your disposal. They're tuned on ordinary shots, not just perfect sunsets, and they're easy to tweak after. Download them for free. If you like them, a small donation helps me keep making new ones.</p>
+      <div class="hero-actions">
+        <a class="btn dark" href="https://grainandglowlr.gumroad.com/l/wxyedb" target="_blank" rel="noopener">Get American Tour</a>
+        <a class="btn ghost" href="https://grainandglowlr.gumroad.com/" target="_blank" rel="noopener">All presets on Gumroad ↗</a>
+      </div>
       <blockquote>For people who shoot for fun.</blockquote>
     </div>
   </section>
@@ -241,7 +244,7 @@
     <h2>Questions</h2>
     <div class="qa">
       <details><summary>Is it really free?</summary>
-        <p>Yes. Preset Picker is free and open source, with no account and no ads. My Grain &amp; Glow presets will be sold separately, but the app works with any presets.</p></details>
+        <p>Right now, yes: Preset Picker is a free download with no account and no ads. Paid plans (monthly, yearly or lifetime) are coming, with a 30-day free trial and a 10-day money-back guarantee. My premade presets are free, with donations welcome, and the app works with any presets.</p></details>
       <details><summary>Does it change my original photos?</summary>
         <p>No. It copies the photos you picked into a new folder and puts a small <code>.xmp</code> file next to each one. Your memory card stays exactly as it was.</p></details>
       <details><summary>Do I need Lightroom?</summary>
@@ -280,6 +283,6 @@
   <p class="fine">© <span id="year">2026</span> Grain &amp; Glow · Preset Picker is open source (MIT)</p>
 </footer>
 
-<script src="main.js?v=3"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>

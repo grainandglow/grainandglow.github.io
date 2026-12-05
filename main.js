@@ -41,16 +41,4 @@ if (mac || win) {
   document.querySelector(".hero-actions .btn.glass").remove();
 }
 
-// The usual way / with Preset Picker toggle.
-const tabs = [...document.querySelectorAll(".toggle [role=tab]")];
-for (const tab of tabs) {
-  tab.addEventListener("click", () => {
-    for (const t of tabs) {
-      const on = t === tab;
-      t.setAttribute("aria-selected", on);
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    }
-  });
-}
-
 document.getElementById("year").textContent = new Date().getFullYear();
