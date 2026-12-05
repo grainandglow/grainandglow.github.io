@@ -3,137 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grain &amp; Glow · Lightroom presets for hobby photographers</title>
-<meta name="description" content="Lightroom presets for people who shoot for fun. One click, real film feel. Plus Preset Picker, a free app to give every photo its own look.">
-<meta name="theme-color" content="#F3EDE2">
-<meta property="og:title" content="Grain & Glow">
-<meta property="og:description" content="Lightroom presets for hobby photographers. One click, real film feel.">
-<meta property="og:image" content="https://grainandglow.github.io/img/rosenlaui-after.jpg">
+<title>Preset Picker · Grain &amp; Glow</title>
+<meta name="description" content="Preset Picker is a free app for hobby photographers: open your shoot straight off the memory card, pick a Lightroom preset for each photo, and open them in Lightroom with every look already on. Mac, Windows and browser.">
+<meta name="theme-color" content="#1E1B18">
+<meta property="og:title" content="Preset Picker · Grain & Glow">
+<meta property="og:description" content="Every photo, its own look. A free app to give each photo its own Lightroom preset.">
+<meta property="og:image" content="img/shots/app-preview.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-<header class="top">
-  <a class="wordmark" href="#top">Grain <i>&amp;</i> Glow</a>
-  <nav>
-    <a href="#presets">Presets</a>
-    <a href="#app">Preset Picker</a>
-    <a href="#about">About</a>
-  </nav>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="#top" aria-label="Grain &amp; Glow, back to top">Grain <i>&amp;</i> Glow</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+      <a class="sources" href="https://github.com/grainandglow/preset-picker" target="_blank" rel="noopener">Sources <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
 
+  <!-- Hero: one big print ------------------------------------------------ -->
   <section class="hero">
-    <div class="hero-text">
-      <p class="label">Lightroom presets · for hobby photographers</p>
-      <h1>Real film feel, <em>one click</em> away.</h1>
-      <p class="lede">I make Lightroom presets for people who shoot for fun. No jargon, no gatekeeping. Pick a look, click once, and get back to taking pictures.</p>
-      <div class="actions">
-        <a class="btn" href="#presets">See the presets</a>
-        <a class="btn ghost" href="preset-picker/">Get Preset Picker, free</a>
-      </div>
-    </div>
-
-    <figure class="print">
-      <div class="compare" id="compare" style="--pos: 50%">
-        <img src="img/rosenlaui-before.jpg" alt="Mountain valley near Rosenlaui, Switzerland, straight out of the camera" width="1500" height="1000">
-        <img class="after" src="img/rosenlaui-after.jpg" alt="The same photo with a warm film preset" width="1500" height="1000">
-        <span class="corner left">Before</span><span class="corner right">After</span>
-        <span class="handle" aria-hidden="true"></span>
-        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" id="slider">
-      </div>
-      <figcaption>
-        <span>Same photo. One click.</span>
-        <span class="label">Rosenlaui, CH · EXP −0.18 · CON +45 · TEX +19 · GRAIN 30</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <section class="presets" id="presets">
-    <div class="sec-head">
-      <h2>Presets</h2>
-      <p class="sub">My first packs are almost ready. Here's what they'll be like.</p>
-    </div>
-
-    <div class="packs">
-      <article class="pack">
-        <div class="pack-cover">
-          <img src="img/rosenlaui-after.jpg" alt="" width="1500" height="1000" loading="lazy">
-          <div class="pack-name">
-            <h3>First pack</h3>
-            <span class="label">Coming soon · mobile + desktop</span>
-          </div>
+    <div class="hero-card">
+      <img class="hero-photo" src="img/rosenlaui-after.jpg" alt="Mountain valley near Rosenlaui, Switzerland, edited with a warm film look" width="1500" height="1000">
+      <div class="hero-text">
+        <p class="kicker">Preset Picker · free for Mac &amp; Windows</p>
+        <h1>Every photo,<br><em>its own look.</em></h1>
+        <p class="lede">Pop in your memory card, pick a Lightroom preset for each shot, and open the folder in Lightroom with every look already on.</p>
+        <div class="hero-actions">
+          <a class="btn amber" id="heroDownload" href="#download">Download free</a>
+          <a class="btn glass" href="preset-picker/app/">Try it in your browser</a>
         </div>
-      </article>
+      </div>
+      <span class="hero-tag">Rosenlaui, CH · EXP −0.18 · CON +45 · GRAIN 30</span>
+    </div>
+    <a class="scroll-hint" href="#what">What is Preset Picker?<span aria-hidden="true">↓</span></a>
+  </section>
 
-      <ol class="frames">
-        <li>
-          <span class="label">01 — One click</span>
-          <h3>Made to just work</h3>
-          <p>Every preset is tuned on everyday photos, not only perfect sunsets. Click it and you're most of the way there.</p>
-        </li>
-        <li>
-          <span class="label">02 — Your call</span>
-          <h3>Easy to tweak</h3>
-          <p>It's a starting point, not a cage. Nudge the exposure or warmth after, and it still looks like you.</p>
-        </li>
-        <li>
-          <span class="label">03 — Anywhere</span>
-          <h3>Phone and desktop</h3>
-          <p>Works in Lightroom on your computer and on your phone, with raw files and regular photos.</p>
-        </li>
-      </ol>
+  <!-- What is it ------------------------------------------------------------ -->
+  <section class="what" id="what">
+    <figure class="window">
+      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Preset Picker</span></div>
+      <img src="img/shots/app-home.jpg" alt="The Preset Picker home screen: a memory card is plugged in, with recent exports and presets" width="1320" height="832" loading="lazy">
+      <span class="float-chip">NIKON D5500 · plugged in</span>
+      <figcaption>Example view with demo photos</figcaption>
+    </figure>
+    <div class="what-text">
+      <h2>What is Preset Picker?</h2>
+      <p>A small, free app for people who shoot for fun. It shows the photos straight off your memory card, lets you give each one its own Lightroom preset, and hands the whole set to Lightroom ready to go.</p>
+      <ul class="ticks">
+        <li>Finds your SD card and groups your shots by day</li>
+        <li>Before/after preview for every preset, right on the photo</li>
+        <li>Works with any <code>.xmp</code> presets, mine or anyone else's</li>
+        <li>Raw files (NEF, CR3, ARW, DNG…), JPEG and HEIC</li>
+      </ul>
+      <p class="note"><b>Free and open source.</b> Your photos stay on your computer. Nothing gets uploaded, there's no account.</p>
     </div>
   </section>
 
-  <section class="app" id="app">
-    <img class="app-icon" src="icon.png" width="256" height="256" alt="Preset Picker app icon: an amber sun over a teal hill" loading="lazy">
-    <div class="app-text">
-      <p class="label">Free app · Mac, Windows &amp; browser</p>
-      <h2>Preset Picker</h2>
-      <p>I got tired of clicking through presets one photo at a time, so I made a little app for it. Pop in your memory card, pick a preset for each shot, and your photos land in Lightroom with the look already on.</p>
-      <ul class="ticks">
-        <li>Finds your SD card and groups photos by day</li>
-        <li>Before/after preview for every preset</li>
-        <li>Works with your own presets, not just mine</li>
-      </ul>
-      <div class="actions">
-        <a class="btn amber" href="preset-picker/#download">Download free</a>
-        <a class="textlink" href="preset-picker/app/">or use it in your browser →</a>
+  <!-- The usual way vs. with Preset Picker ----------------------------------- -->
+  <section class="compare" id="compare">
+    <p class="kicker dark">After a day out</p>
+    <h2>Forty photos. Forty little decisions.</h2>
+    <div class="toggle" role="tablist" aria-label="Compare">
+      <button role="tab" id="tabOld" aria-selected="true" aria-controls="panelOld">The usual way</button>
+      <button role="tab" id="tabNew" aria-selected="false" aria-controls="panelNew">With Preset Picker</button>
+    </div>
+
+    <div class="panel" id="panelOld" role="tabpanel" aria-labelledby="tabOld">
+      <div class="stack" aria-hidden="true">
+        <span style="--r:-5deg;--x:0%;--y:0%">Import 312 photos</span>
+        <span style="--r:4deg;--x:46%;--y:4%">Develop module</span>
+        <span style="--r:-2deg;--x:6%;--y:33%">Scroll the preset list</span>
+        <span style="--r:6deg;--x:50%;--y:36%">Copy settings</span>
+        <span style="--r:-4deg;--x:2%;--y:66%">Paste · Sync · Undo</span>
+        <span style="--r:3deg;--x:42%;--y:70%">Which one was it again?</span>
+      </div>
+      <div class="panel-text">
+        <span class="pill">The evening after</span>
+        <h3>Import everything. Open each photo. Scroll, copy, paste, sync.</h3>
+        <p>One photo at a time, until it's midnight and you've only done half the card.</p>
       </div>
     </div>
+
+    <div class="panel" id="panelNew" role="tabpanel" aria-labelledby="tabNew" hidden>
+      <img class="panel-shot" src="img/shots/app-grid.jpg" alt="Preset Picker's grid: four photos, three with a preset and a before/after slider" width="1320" height="352" loading="lazy">
+      <div class="panel-text">
+        <span class="pill amber">Ten minutes</span>
+        <h3>See the whole day at once. Pick a look under each photo. Export.</h3>
+        <p>Lightroom opens every raw photo with its preset already on. Tweak a few if you like. Then go back out.</p>
+      </div>
+    </div>
+    <a class="btn dark" href="#download">Get Preset Picker</a>
   </section>
 
-  <section class="about" id="about">
-    <blockquote>For people who shoot for fun.</blockquote>
-    <div>
-      <h2>Hi, I'm behind Grain <em>&amp;</em> Glow.</h2>
-      <p>I'm a hobby photographer, mostly mountains, walks and whatever's in front of me. I love how film looks, but I don't love spending an evening on every edit. So I started building presets that get me there in one click.</p>
-      <p>Grain &amp; Glow is where I share them. If you shoot for fun too, they're made for you.</p>
+  <!-- How it works ------------------------------------------------------------ -->
+  <section class="how" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <h3>Pop in your card</h3>
+        <p>Preset Picker finds it by itself and sorts your shots by the day you took them.</p>
+        <div class="mini" aria-hidden="true">
+          <span class="chip on">Sat 4 Jul <b>40</b></span><span class="chip">Sun 5 Jul <b>12</b></span><span class="chip">Wed 22 Jul <b>7</b></span>
+        </div>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <h3>Pick a look per photo</h3>
+        <p>Move over the presets to see each one on the photo, then click the one you like.</p>
+        <div class="mini" aria-hidden="true">
+          <span class="chip">Original</span><span class="chip on">Golden Hour</span><span class="chip">Faded Film</span>
+          <code>EXP +0.20 · CON +32 · TEMP +6</code>
+        </div>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <h3>Open in Lightroom</h3>
+        <p>You get a new folder with each photo and a small preset file next to it. Import it, done.</p>
+        <div class="mini files" aria-hidden="true">
+          <code>DSC_4210.NEF</code><code class="xmp">DSC_4210.xmp</code><code>DSC_4211.NEF</code><code class="xmp">DSC_4211.xmp</code>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Download --------------------------------------------------------------- -->
+  <section class="download" id="download">
+    <div class="dl-text">
+      <h2>Free. No account, <em>no catch.</em></h2>
+      <p>Preset Picker is free and open source. Download it for your computer, or use it in your browser without installing anything.</p>
+      <p class="kicker dark" id="version">Latest version</p>
+      <a class="textlink" href="https://github.com/grainandglow/preset-picker/releases" target="_blank" rel="noopener">All versions and release notes ↗</a>
+    </div>
+
+    <div class="dl-card">
+      <article class="dl-row" id="dl-mac">
+        <div>
+          <h3>Mac</h3>
+          <p>macOS 11 or later · Apple Silicon (M1 and newer)</p>
+        </div>
+        <a class="btn dark" data-asset="PresetPicker-macOS-AppleSilicon.zip">Download <span class="size"></span></a>
+      </article>
+      <article class="dl-row" id="dl-win">
+        <div>
+          <h3>Windows</h3>
+          <p>Windows 10 &amp; 11 · Intel, AMD and ARM · or the <a data-asset="PresetPicker-Windows-x64.zip">portable zip</a></p>
+        </div>
+        <a class="btn dark" data-asset="PresetPicker-Setup-x64.exe">Installer <span class="size"></span></a>
+      </article>
+      <article class="dl-row">
+        <div>
+          <h3>In your browser</h3>
+          <p>Chrome, Edge and Safari · nothing to install, photos stay on your device</p>
+        </div>
+        <a class="btn ghost" href="preset-picker/app/">Open</a>
+      </article>
+      <article class="dl-row soon">
+        <div>
+          <h3>iPhone &amp; Mac App Store</h3>
+          <p>One-tap install and automatic updates. I'm getting them ready.</p>
+        </div>
+        <span class="badge">Coming soon</span>
+      </article>
+    </div>
+
+    <div class="guides">
+      <details id="guide-mac">
+        <summary>Installing on a Mac · 4 steps</summary>
+        <ol class="guide">
+          <li><p>Open the download in your <b>Downloads</b> folder; it unzips by itself. Drag <b>Preset Picker</b> into <b>Applications</b>.</p>
+            <img src="img/install/mac-1-finder.png" width="680" height="410" loading="lazy" alt="Finder showing Preset Picker next to the downloaded zip"></li>
+          <li><p>Open it. The first time, macOS stops it because the app isn't notarised by Apple yet. Click <b>Done</b> (not Move to Trash).</p>
+            <img src="img/install/mac-2-blocked.png" width="680" height="410" loading="lazy" alt="macOS dialog: Preset Picker Not Opened"></li>
+          <li><p>Open <b>System Settings → Privacy &amp; Security</b>, scroll down to <b>Security</b> and click <b>Open Anyway</b> next to Preset Picker.</p>
+            <img src="img/install/mac-3-privacy.png" width="723" height="625" loading="lazy" alt="System Settings, Privacy &amp; Security"></li>
+          <li><p>That's it. From now on it opens normally. Click <b>Allow</b> when it asks to see your memory card or Desktop.</p></li>
+        </ol>
+      </details>
+      <details id="guide-win">
+        <summary>Installing on Windows · 6 steps</summary>
+        <ol class="guide">
+          <li><p>Open <b>PresetPicker-Setup-x64.exe</b>. If a blue box says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>; the app isn't code-signed yet.</p></li>
+          <li><p>Choose <b>Install for me only</b>, so you don't need an admin password.</p>
+            <img src="img/install/win-1-install-mode.png" width="358" height="264" loading="lazy" alt="Install mode dialog"></li>
+          <li><p>Keep the suggested folder and click <b>Next</b>.</p>
+            <img src="img/install/win-2-destination.png" width="600" height="468" loading="lazy" alt="Destination page"></li>
+          <li><p>Tick <b>Create a desktop shortcut</b> if you like, then <b>Next</b>.</p>
+            <img src="img/install/win-3-tasks.png" width="600" height="468" loading="lazy" alt="Additional tasks page"></li>
+          <li><p>Click <b>Install</b>. It takes a few seconds.</p>
+            <img src="img/install/win-4-ready.png" width="600" height="468" loading="lazy" alt="Ready to install page"></li>
+          <li><p>Leave <b>Launch Preset Picker</b> ticked and click <b>Finish</b>. You'll find it in the Start menu from now on.</p>
+            <img src="img/install/win-5-finished.png" width="600" height="468" loading="lazy" alt="Setup finished page"></li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- Big preview ------------------------------------------------------------ -->
+  <section class="showcase">
+    <figure class="window dark">
+      <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>DSC_4210.NEF</span></div>
+      <img src="img/shots/app-preview.jpg" alt="Large preview with a before/after split and a strip of presets underneath" width="1320" height="832" loading="lazy">
+    </figure>
+    <div class="showcase-text">
+      <h2>Same photo. <em>One click.</em></h2>
+      <p>Open any photo big, drag the line to compare, and run through your presets in the strip below. The settings show in small print, like on a film box.</p>
+    </div>
+  </section>
+
+  <!-- Presets ---------------------------------------------------------------- -->
+  <section class="presets" id="presets">
+    <div class="pack">
+      <img src="img/rosenlaui-after.jpg" alt="" width="1500" height="1000" loading="lazy">
+      <div class="pack-name"><h3>First pack</h3><span>Coming soon · mobile + desktop</span></div>
+    </div>
+    <div class="presets-text">
+      <p class="kicker dark">Grain &amp; Glow presets</p>
+      <h2>Real film feel, made for everyday photos.</h2>
+      <p>I'm a hobby photographer, mostly mountains, walks and whatever's in front of me. My own presets are tuned on ordinary shots, not just perfect sunsets, and they're easy to tweak after. The first pack is almost ready.</p>
+      <blockquote>For people who shoot for fun.</blockquote>
+    </div>
+  </section>
+
+  <!-- FAQ --------------------------------------------------------------------- -->
+  <section class="faq" id="faq">
+    <h2>Questions</h2>
+    <div class="qa">
+      <details><summary>Is it really free?</summary>
+        <p>Yes. Preset Picker is free and open source, with no account and no ads. My Grain &amp; Glow presets will be sold separately, but the app works with any presets.</p></details>
+      <details><summary>Does it change my original photos?</summary>
+        <p>No. It copies the photos you picked into a new folder and puts a small <code>.xmp</code> file next to each one. Your memory card stays exactly as it was.</p></details>
+      <details><summary>Do I need Lightroom?</summary>
+        <p>Yes: Lightroom Classic or Lightroom on your computer opens the result. The before/after inside Preset Picker is a close guess; Lightroom always does the real edit from the exact preset settings.</p></details>
+      <details><summary>Why do JPEG and HEIC photos not get the preset automatically?</summary>
+        <p>Lightroom only reads those little preset files for raw photos. JPEGs and HEICs still come along, and you apply the preset in Lightroom with one click.</p></details>
+      <details><summary>Which cameras does it work with?</summary>
+        <p>Any camera whose raw files Lightroom opens: Nikon, Canon, Sony, Fujifilm, Olympus, Panasonic and more. It reads the preview your camera stores in each file, so even big raws open fast.</p></details>
+      <details><summary>My Mac or Windows says it doesn't know the app. Is it safe?</summary>
+        <p>The app isn't signed with a paid Apple or Microsoft certificate yet, so both systems ask once. The install steps above show what to click. The source code is public on GitHub if you'd like to see what it does.</p></details>
+      <details><summary>Does anything get uploaded?</summary>
+        <p>No. Everything happens on your computer, even in the browser version. There are no accounts and no tracking.</p></details>
+      <details><summary>Is there an iPhone app?</summary>
+        <p>It's on its way, together with a Mac App Store version. Until then, the browser version works on iPhone and iPad in Safari.</p></details>
+      <details><summary>Where's the source code?</summary>
+        <p>On GitHub: <a class="textlink" href="https://github.com/grainandglow/preset-picker" target="_blank" rel="noopener">grainandglow/preset-picker</a>. Ideas and bug reports are welcome there too.</p></details>
     </div>
   </section>
 
 </main>
 
 <footer class="foot">
-  <p class="wordmark small">Grain <i>&amp;</i> Glow</p>
-  <p>Lightroom presets for hobby photographers. One click, real film feel.</p>
-  <p class="label muted">
-    <a href="preset-picker/">Preset Picker</a> ·
-    <a href="https://github.com/grainandglow" target="_blank" rel="noopener">GitHub</a> ·
-    © <span id="year">2026</span> Grain &amp; Glow
-  </p>
+  <div class="foot-in">
+    <div>
+      <p class="wordmark small">Grain <i>&amp;</i> Glow</p>
+      <p>Lightroom presets for hobby photographers. One click, real film feel.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#download">Download</a>
+      <a href="preset-picker/app/">Web version</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/grainandglow/preset-picker" target="_blank" rel="noopener">Sources ↗</a>
+    </nav>
+  </div>
+  <p class="fine">© <span id="year">2026</span> Grain &amp; Glow · Preset Picker is open source (MIT)</p>
 </footer>
 
-<script>
-  const cmp = document.getElementById("compare");
-  document.getElementById("slider").addEventListener("input", e => cmp.style.setProperty("--pos", e.target.value + "%"));
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+<script src="main.js?v=3"></script>
 </body>
 </html>
