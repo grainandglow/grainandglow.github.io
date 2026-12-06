@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preset Picker · Grain &amp; Glow</title>
+<!-- The Preset Picker page now lives on the Grain & Glow landing page (one level up).
+     The browser version stays here at app/. -->
+<link rel="canonical" href="../">
+<meta http-equiv="refresh" content="0; url=../#download">
+<script>
+  // Keep the section people were linked to (#download, #how …); the App Store section moved into Download.
+  const hash = location.hash === "#app-store" ? "#download" : (location.hash || "#download");
+  location.replace("../" + hash);
+</script>
+<style>body{background:#1E1B18;color:#F3EDE2;font:16px/1.5 system-ui;display:grid;place-items:center;height:100vh;margin:0}a{color:#E0A458}</style>
+</head>
+<body><p>Preset Picker has a new home: <a href="../#download">the Grain &amp; Glow page</a>.</p></body>
+</html>

@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" data-version="1.4.2 (web)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preset Picker · Web · Grain &amp; Glow</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<!-- Brand fonts, bundled so the app works offline. -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Loading screen: shown the moment the window opens, until the app is ready -->
+<div class="splash" id="splash" role="status" aria-live="polite">
+  <div class="splash-center">
+    <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <clipPath id="spClip"><rect x="7" y="7" width="106" height="106" rx="22"/></clipPath>
+        <radialGradient id="spGlow" cx="50%" cy="56%" r="50%">
+          <stop offset="0" stop-color="#E0A458" stop-opacity=".55"/><stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="120" height="120" rx="28" fill="#F3EDE2"/>
+      <g clip-path="url(#spClip)">
+        <rect width="120" height="120" fill="#2A2420"/>
+        <g class="sun"><circle cx="60" cy="66" r="44" fill="url(#spGlow)"/><circle cx="60" cy="64" r="21" fill="#E0A458"/></g>
+        <path d="M0 84 C 26 70 46 68 66 74 S 104 80 120 74 V120 H0 Z" fill="#5B8A8C"/>
+      </g>
+    </svg>
+    <h1>Preset Picker</h1>
+    <p class="by">Grain <i>&amp;</i> Glow</p>
+  </div>
+  <div class="splash-foot">
+    <span id="splashStatus">Starting up…</span>
+    <span class="sp"></span>
+    <span id="splashVersion"></span>
+  </div>
+  <div class="splash-bar"><i id="splashBar"></i></div>
+</div>
+
+<!-- Home --------------------------------------------------------------- -->
+<main id="home" class="view" hidden>
+  <div class="home">
+    <header class="home-top">
+      <svg class="mark small" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <clipPath id="hmClip"><rect x="7" y="7" width="106" height="106" rx="22"/></clipPath>
+        <radialGradient id="hmGlow" cx="50%" cy="56%" r="50%">
+          <stop offset="0" stop-color="#E0A458" stop-opacity=".55"/><stop offset="1" stop-color="#E0A458" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="120" height="120" rx="28" fill="#F3EDE2"/>
+      <g clip-path="url(#hmClip)">
+        <rect width="120" height="120" fill="#2A2420"/>
+        <g class="sun"><circle cx="60" cy="66" r="44" fill="url(#hmGlow)"/><circle cx="60" cy="64" r="21" fill="#E0A458"/></g>
+        <path d="M0 84 C 26 70 46 68 66 74 S 104 80 120 74 V120 H0 Z" fill="#5B8A8C"/>
+      </g>
+    </svg>
+      <span class="home-app">Preset Picker</span>
+      <span class="sp"></span>
+      <span class="brand">Grain <i>&amp;</i> Glow</span>
+    </header>
+
+    <section class="hello">
+      <h1 id="greeting">Hello.</h1>
+      <p class="sub" id="helloSub">Pick up where you left off, or start a new shoot.</p>
+    </section>
+
+    <button class="cardbar" id="cardBar" hidden>
+      <span class="ico-wrap" id="cardBarIco"></span>
+      <span class="cardbar-text"><b id="cardBarName"></b><small>Memory card plugged in. Open it to see your shoot days.</small></span>
+      <span class="cardbar-go">Open card →</span>
+    </button>
+
+    <section class="tiles">
+      <button class="tile" id="tileCard">
+        <span class="ico-wrap" data-ico="card"></span>
+        <b>Open memory card</b><small id="tileCardSub">Plug in your SD card</small>
+      </button>
+      <button class="tile" id="tileFolder">
+        <span class="ico-wrap" data-ico="folder"></span>
+        <b>Choose a folder</b><small>Photos anywhere on this computer</small>
+      </button>
+      <button class="tile" id="tileLast">
+        <span class="ico-wrap" data-ico="clock"></span>
+        <b>Continue last shoot</b><small id="tileLastSub">Nothing yet</small>
+      </button>
+    </section>
+
+    <section class="home-sec" id="recentsSec" hidden>
+      <div class="sec-head"><h2>Recent exports</h2><span class="sp"></span><span class="label sub">Click to show the folder</span></div>
+      <div class="recents" id="recents"></div>
+    </section>
+
+    <section class="home-sec">
+      <div class="sec-head"><h2>Your presets</h2><span class="label sub" id="presetCount"></span><span class="sp"></span>
+        <button class="link" data-choose="presets">Change…</button></div>
+      <div class="chips" id="homePresets"></div>
+    </section>
+
+    <footer class="home-foot"><span class="label sub" id="homeVersion"></span><span class="sp"></span>
+      <span class="label sub">For people who shoot for fun.</span></footer>
+  </div>
+</main>
+
+<!-- Setup -------------------------------------------------------------- -->
+<main id="setup" class="view" hidden>
+  <div class="setup">
+    <header class="setup-head">
+      <div>
+        <button class="ghost back-home" id="toHome">‹ Home</button>
+        <h1>New shoot</h1>
+        <p class="sub">Choose a shoot and your presets, then give each photo its own look.</p>
+      </div>
+      <span class="brand">Grain <i>&amp;</i> Glow</span>
+    </header>
+
+    <section class="step">
+      <div class="step-head"><span class="num">01</span><h2>Photos from</h2>
+        <span class="sp"></span><button class="link" id="rescan" title="Scan the source again">Rescan</button></div>
+      <div class="sources" id="sources"></div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="num">02</span><h2>Shoot days</h2><span class="sp"></span>
+        <span class="sub" id="rangeCount"></span></div>
+      <div class="range">
+        <label>From <input type="date" id="from"></label>
+        <label>To <input type="date" id="to"></label>
+        <button class="link" id="allDates">All dates</button>
+      </div>
+      <p class="hint">Click a day to pick it. Shift-click another day to pick everything in between.</p>
+      <div class="days" id="days"><p class="empty">Choose a card or folder above first.</p></div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="num">03</span><h2>Presets</h2><span class="tag-optional">Optional</span><span class="sp"></span>
+        <button class="link" data-choose="presets">Change…</button></div>
+      <div class="path" id="presetPath"></div>
+      <div class="chips" id="presetList"></div>
+    </section>
+
+    <section class="step">
+      <div class="step-head"><span class="num">04</span><h2>Save to</h2><span class="sp"></span>
+        <button class="link" data-choose="output">Change…</button></div>
+      <div class="path" id="outputPath"></div>
+    </section>
+
+    <footer class="setup-foot">
+      <span class="sub" id="version"></span><span class="sp"></span>
+      <button class="primary big" id="showPhotos" disabled>Show photos</button>
+    </footer>
+  </div>
+</main>
+
+<!-- Library (grid) ------------------------------------------------------ -->
+<main id="grid" class="view" hidden>
+  <header class="toolbar">
+    <button class="ghost" id="back">‹ Setup</button>
+    <div class="title"><h1 id="gridTitle"></h1><div class="sub" id="stat"></div></div>
+    <div class="seg modules" id="modules" title="Library (G) · Develop (D)">
+      <button class="on" data-m="library">Library</button><button data-m="develop">Develop</button>
+    </div>
+    <span class="sp"></span>
+    <div class="seg" id="filter">
+      <button class="on" data-f="all">All</button><button data-f="todo">No preset</button><button data-f="done">Assigned</button>
+    </div>
+    <label class="sub setall">Set all <select id="setAll"></select></label>
+    <button class="lib-only" id="transferBtn" title="Copy or move photos into folders, and rename them">Copy / Move…</button>
+    <button class="primary" id="export" disabled>Export</button>
+  </header>
+
+  <div class="filterbar lib-only" id="filterbar">
+    <label>Rating
+      <select id="fRating">
+        <option value="0">Any</option><option value="1">★ and up</option><option value="2">★★ and up</option>
+        <option value="3">★★★ and up</option><option value="4">★★★★ and up</option><option value="5">★★★★★</option>
+        <option value="-1">Unrated</option>
+      </select>
+    </label>
+    <div class="label-filter" id="fLabels" title="Show only these colour labels">
+      <button data-label="Red"></button><button data-label="Yellow"></button><button data-label="Green"></button>
+      <button data-label="Blue"></button><button data-label="Purple"></button><button data-label="none" title="No label"></button>
+    </div>
+    <label>Flag
+      <select id="fFlag">
+        <option value="all">All</option><option value="picked">Picked</option>
+        <option value="unflagged">Unflagged</option><option value="rejected">Rejected</option>
+      </select>
+    </label>
+    <label class="hide-rej"><input type="checkbox" id="hideRejected"> Hide rejected</label>
+    <label>Type
+      <select id="fType"><option value="all">All files</option><option value="raw">Raw</option><option value="other">JPEG &amp; HEIC</option></select>
+    </label>
+    <select id="fCamera" hidden></select>
+    <span class="sp"></span>
+    <label>Sort
+      <select id="fSort">
+        <option value="time">Oldest first</option><option value="newest">Newest first</option>
+        <option value="name">File name</option><option value="rating">Rating</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="lib-body">
+    <div class="photos" id="photos"></div>
+    <aside class="info lib-only" id="info"></aside>
+  </div>
+
+  <div class="bar" id="bar">
+    <span id="selCount"></span>
+    <span class="stars lib-only" id="bulkStars" title="Rate selected">
+      <button class="star">★</button><button class="star">★</button><button class="star">★</button><button class="star">★</button><button class="star">★</button>
+    </span>
+    <select class="lib-only" id="bulkLabel">
+      <option value="-">Label…</option><option value="Red">Red</option><option value="Yellow">Yellow</option>
+      <option value="Green">Green</option><option value="Blue">Blue</option><option value="Purple">Purple</option><option value="">No label</option>
+    </select>
+    <button class="lib-only" id="bulkPick" title="Pick (P)">⚑ Pick</button>
+    <button class="lib-only" id="bulkReject" title="Reject (X)">✕ Reject</button>
+    <button class="lib-only" id="bulkLeft" title="Rotate left ([)">↺</button>
+    <button class="lib-only" id="bulkRight" title="Rotate right (])">↻</button>
+    <select id="bulk"></select>
+    <button class="primary" id="bulkApply">Apply look</button>
+    <button class="lib-only" id="bulkMove">Copy / Move…</button>
+    <button id="clearSel">Clear</button>
+  </div>
+</main>
+
+<!-- Develop ------------------------------------------------------------- -->
+<main id="develop" class="view" hidden>
+  <header class="toolbar dev-top">
+    <button class="ghost" id="devBack" title="Back to Library (G)">‹ Library</button>
+    <div class="title"><h1 id="devName"></h1><div class="sub" id="devMeta"></div></div>
+    <div class="seg modules"><button data-m="library" onclick="Develop.close()">Library</button><button class="on" data-m="develop">Develop</button></div>
+    <span class="sp"></span>
+    <div class="seg" id="devView" title="Before / after (\)">
+      <button data-v="before">Before</button><button class="on" data-v="after">After</button>
+    </div>
+    <button id="devCopy" title="Copy these settings">Copy</button>
+    <button id="devPaste" disabled title="Paste copied settings">Paste</button>
+    <button id="devReset">Reset</button>
+    <button class="primary" id="devExport">Export JPEG</button>
+  </header>
+  <div class="dev-body">
+    <div class="dev-stage" id="devStage">
+      <div class="dev-canvas" id="devCanvas">
+        <img id="devImg" alt="">
+        <div class="crop-box" id="cropBox" hidden>
+          <i data-h="tl"></i><i data-h="tr"></i><i data-h="bl"></i><i data-h="br"></i>
+          <i data-h="t"></i><i data-h="b"></i><i data-h="l"></i><i data-h="r"></i>
+          <span class="thirds"></span>
+        </div>
+      </div>
+      <div class="spinner"></div>
+      <p class="dev-error" id="devError" hidden></p>
+    </div>
+    <aside class="dev-panel">
+      <canvas id="histo" width="300" height="96"></canvas>
+      <div class="dev-tools">
+        <button id="toolCrop" title="Crop &amp; straighten (R)">Crop</button>
+        <span class="sub" id="devPreset"></span>
+      </div>
+      <details open><summary>White balance</summary><div id="wbSliders"></div></details>
+      <details open><summary>Light &amp; presence</summary><div id="basicSliders"></div></details>
+      <details><summary>Tone curve</summary>
+        <canvas id="curve" width="260" height="260"></canvas>
+        <p class="hint">Drag a point · click the line to add one · double-click to remove</p>
+        <button class="link" id="curveReset">Reset curve</button>
+      </details>
+      <details><summary>Colour</summary>
+        <div class="seg" id="hslMode"><button data-m="Hue">Hue</button><button data-m="Saturation">Saturation</button><button data-m="Luminance">Luminance</button></div>
+        <div id="hslSliders"></div>
+      </details>
+      <details><summary>Colour grading</summary><div id="gradingSliders"></div></details>
+      <details><summary>Effects</summary><div id="effectSliders"></div></details>
+      <details id="cropPanel"><summary>Crop &amp; straighten</summary>
+        <div class="aspects" id="aspects">
+          <button data-a="0" class="on">Free</button><button data-a="-1">Original</button><button data-a="1">1:1</button>
+          <button data-a="0.8">4:5</button><button data-a="1.5">3:2</button><button data-a="1.7778">16:9</button>
+        </div>
+        <div id="angleSlider"></div>
+        <button class="link" id="cropReset">Reset crop</button>
+      </details>
+    </aside>
+  </div>
+  <div class="filmstrip" id="filmstrip"></div>
+</main>
+
+<!-- Copy / move dialog ---------------------------------------------------- -->
+<div class="modal" id="xfer" hidden>
+  <div class="modal-card" role="dialog" aria-labelledby="xTitle">
+    <h2 id="xTitle">Copy or move photos</h2>
+    <p class="sub" id="xCount"></p>
+    <div class="field"><span>To</span><code id="xDest"></code><button id="xChoose">Choose…</button></div>
+    <label class="field"><span>Action</span>
+      <select id="xMode"><option value="copy">Copy (keep the originals)</option><option value="move">Move</option></select></label>
+    <label class="field"><span>Folders</span>
+      <select id="xFolders"><option value="date">One folder per day (2026-07-04)</option><option value="year">Year, then day (2026/2026-07-04)</option><option value="none">All in one folder</option></select></label>
+    <label class="field"><span>Names</span>
+      <select id="xRename"><option value="keep">Keep the camera's names</option><option value="date">Date + number</option><option value="custom">My text + number</option></select></label>
+    <div class="field" ><span></span><input id="xText" placeholder="e.g. Rosenlaui" hidden>
+      <label id="xStartLabel" hidden>Start at <input id="xStart" type="number" min="0" value="1"></label></div>
+    <p class="example">Example: <code id="xExample"></code></p>
+    <p class="hint">Stars, labels and edits go along in an .xmp file next to each photo, so Lightroom and Bridge see them.</p>
+    <div class="modal-actions"><button id="xCancel">Cancel</button><button class="primary" id="xGo">Copy</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- Done --------------------------------------------------------------- -->
+<main id="done" class="view" hidden>
+  <div class="done">
+    <div class="check" aria-hidden="true">✓</div>
+    <h1 id="doneTitle"></h1>
+    <p class="sub" id="doneSub">Import this folder into Lightroom. Your raw photos open with their preset already on.</p>
+    <code id="donePath"></code>
+    <p class="warn" id="doneWarn" hidden></p>
+    <div class="done-actions">
+      <button class="primary" id="reveal">Show in Finder</button>
+      <button id="backToGrid">Back to photos</button>
+      <button class="ghost" id="startOver">Back to home</button>
+    </div>
+  </div>
+</main>
+
+<!-- Large preview -------------------------------------------------------- -->
+<div class="lightbox" id="lightbox" hidden>
+  <header class="lb-top">
+    <div><b id="lbName"></b> <span class="sub" id="lbMeta"></span></div>
+    <span class="sp"></span>
+    <div class="seg dark" id="lbMode">
+      <button data-m="before">Before</button><button class="on" data-m="split">Split</button><button data-m="after">After</button>
+    </div>
+    <button class="icon" id="lbClose" title="Close (Esc)">✕</button>
+  </header>
+  <div class="stage" id="stage">
+    <div class="compare" id="compare">
+      <img id="lbBefore" alt="">
+      <img id="lbAfter" alt="">
+      <div class="divider" id="divider"><span></span></div>
+      <span class="tag left">Before</span><span class="tag right">After</span>
+    </div>
+    <div class="spinner" id="spinner"></div>
+    <p class="lb-error" id="lbError" hidden></p>
+  </div>
+  <p class="settings" id="lbSettings"></p>
+  <footer class="lb-bottom">
+    <button class="icon" id="lbPrev" title="Previous (←)">‹</button>
+    <div class="strip" id="lbLooks" aria-label="Presets"></div>
+    <button class="icon" id="lbNext" title="Next (→)">›</button>
+  </footer>
+  <span class="note">Preview is a close guess · Lightroom does the real edit</span>
+</div>
+
+<!-- Look menu: this photo with every preset, opened from a card -->
+<div class="looks" id="looks" hidden>
+  <div class="looks-head"><span class="label" id="looksTitle"></span><button class="link" id="looksClose">Close</button></div>
+  <div class="looks-grid" id="looksGrid"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/full.umd.js"></script>
+<script src="engine.js"></script>
+<script src="webapi.js"></script>
+<script src="app.js"></script>
+<script src="library.js"></script>
+<script src="develop.js"></script>
+</body>
+</html>

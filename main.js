@@ -2,7 +2,7 @@
 // /releases/latest/download/<file> always points at the newest version, so the links work even
 // if GitHub's API is unavailable; the API only adds the version number and file sizes.
 "use strict";
-const REPO = "grainandglow/preset-picker";
+const REPO = "grainandglow/downloads";      // public installers; the source repo is private for now
 const latest = name => `https://github.com/${REPO}/releases/latest/download/${name}`;
 
 for (const a of document.querySelectorAll("[data-asset]")) a.href = latest(a.dataset.asset);
